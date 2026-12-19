@@ -1,0 +1,64 @@
+{
+  "actions": [
+    "Hold the message for review. Confirm the request through a known contact.",
+    "Compare the actual destination with approved domains. Check proxy logs for visits.",
+    "Check whether the sender uses an authorized external reply service.",
+    "Confirm authentication results against receiving gateway logs.",
+    "Compare attachment hashes with approved threat intelligence before opening files."
+  ],
+  "headers": {
+    "Subject": "Revised invoice for November",
+    "From": "Finance <billing@office.example>",
+    "Reply-To": "help@outside.example",
+    "Return-Path": "",
+    "Date": "Mon, 30 Nov 2026 10:24:00 +0300",
+    "Message-ID": ""
+  },
+  "auth": {
+    "spf": "fail",
+    "dkim": "pass",
+    "dmarc": "fail"
+  },
+  "score": 80,
+  "priority": "High",
+  "findings": [
+    {
+      "rule": "Reply address uses another domain",
+      "points": 15,
+      "evidence": "office.example → outside.example"
+    },
+    {
+      "rule": "SPF failure reported",
+      "points": 10,
+      "evidence": "mx.example; spf=fail; dkim=pass; dmarc=fail"
+    },
+    {
+      "rule": "DMARC failure reported",
+      "points": 25,
+      "evidence": "mx.example; spf=fail; dkim=pass; dmarc=fail"
+    },
+    {
+      "rule": "Displayed link differs from destination",
+      "points": 30,
+      "evidence": "office.example → portal.example.invalid"
+    }
+  ],
+  "urls": [
+    "https://portal.example.invalid/view",
+    "https://office.example/view"
+  ],
+  "ips": [
+    "192.0.2.44"
+  ],
+  "files": [
+    {
+      "name": "notes.txt",
+      "size": 24,
+      "mime": "text/plain",
+      "sha256": "74da365a0656f70945f9ffa8b81a5df46779f837c4a213292a03b63a0cd4ed07"
+    }
+  ],
+  "warnings": [],
+  "sha256": "2d4f324b35f2ea5756337812b73148eb0fdea2d310bd710676133613e89413ec",
+  "reviewedAt": "2026-12-19T06:33:13.920Z"
+}

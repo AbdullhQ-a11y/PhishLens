@@ -1,0 +1,59 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172f43;font:15px/1.55 system-ui;overflow-wrap:anywhere}
+header,nav,#tools,#overview,.row{display:flex;align-items:center;gap:14px}
+header{background:#122b40;color:white;padding:17px 6%;letter-spacing:.05em}header strong{font-size:21px}header b{margin-left:auto;color:#86e3cc;font-size:13px}
+header span,small,#status,#hash{font:12px/1.6 Consolas,monospace}header span{color:#b8ccdb}
+main{width:min(1040px,92%);margin:22px auto}h1{margin:0 auto 0 0;font-size:30px;letter-spacing:-1px}
+button{font:600 14px system-ui;color:inherit;background:white;border:1px solid #cbd5dd;padding:10px 15px;border-radius:6px;cursor:pointer}
+button:hover{border-color:#078075}#choose{background:#086b64;color:white}.space{margin-left:auto}
+section,.grid>div{background:white;border:1px solid #dae1e6;padding:20px 25px;border-radius:10px;margin-top:16px}
+p,footer,#tools span{font-size:13px;color:#516879}#overview{gap:25px}#score{font:bold 38px Consolas;color:#087669;border-right:1px solid #ddd;padding-right:25px}
+#score.High,.High{color:#ae3628}#score.Review,.Review{color:#995600}h2,h3{margin:0 0 6px}h3{font-size:17px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.grid>div{min-width:0}
+.row{border-top:1px solid #edf0f2;padding:10px 0;align-items:baseline}.row b{min-width:105px}.row span{white-space:pre-wrap;flex:1;font:14px/1.55 Consolas,monospace}
+#rules b{min-width:38px;color:#ae3628}footer{padding:20px 0}
+@media(max-width:720px){.grid{display:block}header span{display:none}nav,#tools,#overview{flex-wrap:wrap}.space{margin:0}.row{display:block}.row span{display:block}}
+@media print{nav,#tools,header{display:none}body{background:white}.row{break-inside:avoid}}
+
+.meter{position:relative;width:118px;flex:none}
+.meter svg{display:block;transform:rotate(-90deg);fill:none;stroke:#dce6eb;stroke-width:7}
+#arc{stroke:#078375;stroke-linecap:butt}
+#arc.High{stroke:#bc482c}
+#arc.Review{stroke:#c7820e}
+#score{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;border:0;padding:0;letter-spacing:-1px}
+.next{border-left:4px solid #098277}
+ol{margin:10px 0 0;padding-left:22px}
+li{padding:3px 0 3px 5px}
+li::marker{font-weight:700;color:#098277}
+#checks button{max-width:100%;overflow-wrap:anywhere}
+@media screen{
+  body.dark{background:#0c1722;color:#ebf3fa;color-scheme:dark}
+  .dark :is(section,.grid>div,button){background:#152737;border-color:#33495c}
+  .dark .row{border-color:#2b4052}
+  .dark :is(p,footer,#tools span){color:#b1c6d5}
+  .dark button:hover{border-color:#62d7c7}
+  .dark #score,.dark li::marker{color:#64dacc}
+  .dark #score.High,.dark .High,.dark #rules b{color:#ff977c}
+  .dark #score.Review,.dark .Review{color:#ffd080}
+  .dark .meter svg{stroke:#314759}
+  .dark #arc.High{stroke:#ff977c}
+  .dark .next{border-left-color:#62d7c7}
+}
+@page{size:A4;margin:14mm}
+@media print{
+  header{display:flex;background:white;color:#142f43;padding:0 0 6pt;border-bottom:2pt solid #087669}
+  header span,header b{color:#315268}
+  header b{font-size:0}
+  header b:after{content:"EMAIL TRIAGE REPORT";font-size:9pt}
+  main{width:100%;margin:0}
+  body,p,footer,#status,#hash,.row span{font-size:8pt;line-height:1.3}
+  section,.grid>div{padding:7pt;margin-top:6pt;break-inside:avoid}
+  h2{font-size:13pt}h3{font-size:10pt}
+  .row{padding:3pt 0}
+  .row b{min-width:65pt}
+  .meter{width:64pt}#score{font-size:12pt}
+  button,#vt>p,#vt:not(:has(#checks p:not(:empty))){display:none}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:6pt}
+  .row{display:flex}
+  li{padding:1pt}
+  footer{padding:4pt 0}
+}

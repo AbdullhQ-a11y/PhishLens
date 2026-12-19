@@ -1,0 +1,5 @@
+# Preserve original message bytes across Windows and Linux checkouts.
+samples/*.eml -text
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary

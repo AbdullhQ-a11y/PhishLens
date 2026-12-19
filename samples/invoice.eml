@@ -1,0 +1,21 @@
+From: Finance <billing@office.example>
+Reply-To: help@outside.example
+To: analyst@example.org
+Subject: Revised invoice for November
+Date: Mon, 30 Nov 2026 10:24:00 +0300
+Received: from relay.example [192.0.2.44] by mx.example
+Authentication-Results: mx.example; spf=fail; dkim=pass; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sample"
+
+--sample
+Content-Type: text/html
+
+<a href="https://portal.example.invalid/view">https://office.example/view</a>
+--sample
+Content-Type: text/plain
+Content-Disposition: attachment; filename="notes.txt"
+
+Synthetic evidence only.
+--sample--
+

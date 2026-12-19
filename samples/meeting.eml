@@ -1,0 +1,8 @@
+From: Team <team@office.example>
+To: analyst@example.org
+Subject: Weekly meeting notes
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Meeting notes at https://office.example/notes
+

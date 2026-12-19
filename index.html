@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishLens · Mail triage</title><link rel="stylesheet" href="/ui.css">
+<header><strong>◈ &nbsp; PhishLens</strong><span>MAIL TRIAGE &nbsp; / &nbsp; 1.2</span><b>● &nbsp; Local analysis</b></header>
+<main>
+<nav><h1>Message review</h1><button id="theme">Dark mode</button><button id="snapshot" disabled>Save PNG</button><button id="export" disabled>Export JSON ↓</button><button id="print" disabled>Print / PDF</button></nav>
+<section id="tools"><button id="choose">＋ Import .eml</button><input id="file" type="file" accept=".eml" hidden>
+<span>Up to 2 MiB</span><span class="space">Try a sample</span><button id="invoice">Invoice</button><button id="meeting">Meeting</button></section>
+<p id="status" role="status"></p>
+<article hidden>
+<section id="overview"><div class="meter"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="arc" cx="50" cy="50" r="43" pathLength="100"/></svg><div id="score"></div></div><div><small id="priority"></small><h2 id="subject"></h2><div id="from"></div></div></section>
+<div class="grid"><div><h3>Risk factors</h3><div id="rules"></div></div>
+<div><h3>Reported authentication</h3><div id="auth"></div><p>Header claims only. Verify against your trusted mail gateway.</p></div></div>
+<section class="next"><h3>Recommended actions</h3><ol id="steps"></ol></section>
+<section><h3>Message headers</h3><div id="headers"></div></section>
+<section><h3>Indicators &amp; attachments</h3><div id="ioc"></div></section>
+<section id="vt" hidden><h3>Attachment reputation</h3><p>Optional. Each lookup shares one SHA-256 with VirusTotal. Only check hashes you are allowed to share. Results do not change the local score.</p><div id="checks"></div></section>
+<p id="hash"></p>
+</article>
+<footer>PhishLens 1.2 &nbsp; / &nbsp; Scores prioritize review. A low score does not establish safety. No links or attachments are opened.</footer>
+</main><script src="/ui.js"></script></html>

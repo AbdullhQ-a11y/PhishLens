@@ -1,0 +1,7 @@
+From: Training <training@team.example>
+To: trainee@example.net
+Subject: External import check
+Authentication-Results: relay.example; spf=pass; dkim=pass; dmarc=fail
+Content-Type: text/plain; charset=utf-8
+
+Synthetic external file for testing.

@@ -1,0 +1,11 @@
+__pycache__/
+*.eml
+!samples/invoice.eml
+!samples/meeting.eml
+*.json
+*.pdf
+.env
+.venv/
+!docs/invoice.json
+!docs/invoice.pdf
+!samples/review.eml
